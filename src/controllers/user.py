@@ -9,7 +9,11 @@ app = Blueprint("user", __name__, url_prefix="/users")
 
 def _create_user():
     data = request.get_json()
-    user = User(username=data["username"])
+    user = User(
+        username=data["username"],
+        password=data["password"],
+        role_id=data["role_id"],
+    )
     db.session.add(user)
     db.session.commit()
 
