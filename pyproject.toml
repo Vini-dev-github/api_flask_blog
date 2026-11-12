@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+addopts = ["-ra", "-vvv", "-s", "-l"]
+testpaths = [
+    "tests",
+    "integration",
+]
