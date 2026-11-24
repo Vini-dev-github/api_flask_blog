@@ -8,6 +8,22 @@ def test_eleva_quadrado_success(test_input, expected):
     assert result == expected
 
 
-def test_eleva_quadrado_falha():
-    with pytest.raises(TypeError):
-        eleva_quadrado("a")
+@pytest.mark.parametrize(
+    "test_input, exc_class,msg",
+    [
+        (
+            "a",
+            TypeError,
+            "unsupported operand type(s) for ** or pow(): 'str' and 'int'",
+        ),
+        (
+            None,
+            TypeError,
+            "unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'",
+        ),
+    ],
+)
+def test_eleva_quadrado_falha(test_input, exc_class, msg):
+    with pytest.raises(exc_class) as exc:
+        eleva_quadrado(test_input)
+    assert str(exc.value) == msg
