@@ -13,7 +13,7 @@ def require_roles(role_name):
 
             if user.role.name != role_name:
                 return {"message": "Acesso Negado"}, HTTPStatus.FORBIDDEN
-            return f(*args, **kwargs)
+            return f(*args, **kwarg)
 
         return wrapped
 
