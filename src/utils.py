@@ -12,7 +12,7 @@ def require_roles(role_name):
             user = db.get_or_404(User, user_id)
 
             if user.role.name != role_name:
-                return {"message": "Acesso Negado"}, HTTPStatus.FORBIDDEN
+                return {"message": "User dont have access"}, HTTPStatus.FORBIDDEN
             return f(*args, **kwarg)
 
         return wrapped
